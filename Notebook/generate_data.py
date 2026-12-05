@@ -88,6 +88,14 @@ for outlet, cfg in outlets.items():
                 })
 
 df = pd.DataFrame(rows)
+df["revenue"] = df["quantity"] * df["price"]
+df["total_cost"] = df["quantity"] * df["cost_price"]
+df["profit"] = df["revenue"] - df["total_cost"]
+d = pd.to_datetime(df["date"])
+df["month_no"] = d.dt.month
+df["month"] = d.dt.strftime("%b")
+df["weekday"] = d.dt.strftime("%a")
+df["hour"] = df["time"].str[:2].astype(int)
 df.to_csv("data/cafe_sales_v2.csv", index=False)
 
 print("Rows:", len(df))
